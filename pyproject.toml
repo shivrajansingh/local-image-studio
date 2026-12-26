@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-image-studio"
+version = "1.0.0"
+description = "Programmatic SDXL image generation toolkit with a small CLI and Python API, based on Fooocus."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+authors = [{ name = "Local Image Studio contributors" }]
+keywords = ["stable-diffusion", "sdxl", "image-generation", "fooocus", "pytorch"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: GPU",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+]
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements_versions.txt"] }
+
+[tool.setuptools]
+py-modules = ["generate_image", "args_manager", "fooocus_version", "studio_info"]
+
+[tool.setuptools.packages.find]
+include = ["modules*", "extras*", "ldm_patched*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.txt"]
